@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Зяблицева Гульнара — Репетитор по английскому языку (Югорск и онлайн)</title>
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
   <style>
     :root {
       --primary: #1B4965;
@@ -12,17 +20,44 @@
       --accent-hover: #C86449;
       --bg: #FAF9F6;
       --surface: #FFFFFF;
+      --header-bg: rgba(255, 255, 255, 0.94);
       --soft-blue: #EDF5F9;
+      --photo-grad: linear-gradient(135deg, #EDF5F9 0%, #DCECF4 100%);
       --free-bg: #E8F7EE;
       --free-text: #1A7F4B;
       --free-border: #B7E4C7;
       --busy-bg: #F1F5F9;
       --busy-text: #94A3B8;
+      --dot-busy: #CBD5E1;
       --text: #1E293B;
       --muted: #5A6B7C;
       --border: #E2E8F0;
+      --input-bg: #FAF9F6;
       --radius: 16px;
       --shadow: 0 6px 24px rgba(27, 73, 101, 0.07);
+    }
+
+    [data-theme="dark"] {
+      --primary: #7CC4E8;
+      --primary-light: #9BD5F2;
+      --accent: #E88B72;
+      --accent-hover: #F09D87;
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --header-bg: rgba(15, 23, 42, 0.92);
+      --soft-blue: rgba(124, 196, 232, 0.12);
+      --photo-grad: linear-gradient(135deg, #1E293B 0%, #27374F 100%);
+      --free-bg: rgba(34, 197, 94, 0.14);
+      --free-text: #4ADE80;
+      --free-border: rgba(74, 222, 128, 0.35);
+      --busy-bg: #162032;
+      --busy-text: #64748B;
+      --dot-busy: #475569;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #334155;
+      --input-bg: #0F172A;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -40,6 +75,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     a {
@@ -58,9 +94,11 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.95);
+      background: var(--header-bg);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .nav {
@@ -101,13 +139,13 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .nav-cta {
       background: var(--accent);
       color: #fff;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 10px;
       font-size: 0.88rem;
       font-weight: 600;
@@ -119,19 +157,34 @@
       background: var(--accent-hover);
     }
 
-    /* Кнопка мобильного меню */
-    .menu-toggle {
-      display: none;
+    /* Кнопка переключения темы и мобильного меню */
+    .icon-btn {
       width: 40px;
       height: 40px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--primary);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+      flex-shrink: 0;
     }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
 
     .mobile-menu {
       display: none;
@@ -253,13 +306,14 @@
       border-radius: 24px;
       padding: 14px;
       box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .photo-placeholder {
       width: 100%;
       aspect-ratio: 4 / 5;
       border-radius: 16px;
-      background: linear-gradient(135deg, #EDF5F9 0%, #DCECF4 100%);
+      background: var(--photo-grad);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -325,6 +379,7 @@
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .card-tag {
@@ -332,7 +387,7 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent);
-      background: rgba(224, 122, 95, 0.12);
+      background: rgba(224, 122, 95, 0.14);
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 14px;
@@ -374,6 +429,7 @@
       grid-template-columns: 1.2fr 1fr;
       gap: 36px;
       align-items: center;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .about-facts {
@@ -431,7 +487,7 @@
     }
 
     .dot-free { background: var(--free-text); }
-    .dot-busy { background: #CBD5E1; }
+    .dot-busy { background: var(--dot-busy); }
 
     .swipe-hint {
       display: none;
@@ -458,6 +514,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .day-title {
@@ -488,7 +545,7 @@
 
     .slot-free:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(26, 127, 75, 0.15);
+      box-shadow: 0 4px 10px rgba(26, 127, 75, 0.2);
     }
 
     .slot-free small {
@@ -521,6 +578,7 @@
       display: grid;
       grid-template-columns: 1fr 1.25fr;
       gap: 40px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .contact-methods {
@@ -589,8 +647,9 @@
       border-radius: 10px;
       font: inherit;
       font-size: 16px;
-      background: var(--bg);
+      background: var(--input-bg);
       color: var(--text);
+      transition: border-color 0.2s, background-color 0.2s;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -658,7 +717,7 @@
       }
 
       .schedule-grid::-webkit-scrollbar-thumb {
-        background: #CBD5E1;
+        background: var(--border);
         border-radius: 999px;
       }
 
@@ -671,6 +730,8 @@
     @media (max-width: 520px) {
       .form-row { grid-template-columns: 1fr; }
       .btn-group .btn, .form-actions .btn { width: 100%; }
+      .logo { font-size: 1rem; }
+      .nav-cta { padding: 8px 12px; font-size: 0.84rem; }
     }
   </style>
 </head>
@@ -691,8 +752,28 @@
       </nav>
 
       <div class="nav-right">
+        <button class="icon-btn" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема">
+          <!-- Иконка луны (для перехода на тёмную) -->
+          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Иконка солнца (для перехода на светлую) -->
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
         <a href="#booking" class="nav-cta">Записаться</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Открыть меню">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -953,6 +1034,15 @@
   </footer>
 
   <script>
+    // Переключение светлой и тёмной темы
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+
     // Мобильное меню
     const menuToggle = document.getElementById("menuToggle");
     const mobileMenu = document.getElementById("mobileMenu");
