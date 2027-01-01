@@ -343,6 +343,178 @@
     .photo-caption strong { color: var(--primary); }
     .photo-caption span { color: var(--muted); font-size: 0.82rem; }
 
+    
+    /* Карусель фото в стиле Instagram */
+    .ig-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .ig-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ig-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      background: var(--soft-blue);
+    }
+
+    .ig-user {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .ig-user strong {
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    .ig-user span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .ig-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .ig-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .ig-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ig-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .ig-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .ig-counter {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .ig-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
+      color: #1E293B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      transition: opacity 0.2s, transform 0.15s;
+      z-index: 2;
+    }
+
+    .ig-arrow:hover {
+      background: #FFFFFF;
+    }
+
+    .ig-arrow:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+
+    .ig-arrow.prev { left: 10px; }
+    .ig-arrow.next { right: 10px; }
+    .ig-arrow.hidden { opacity: 0; pointer-events: none; }
+
+    .ig-footer {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ig-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ig-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .ig-dot.active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+
+    .ig-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .ig-caption strong {
+      color: var(--primary);
+    }
+
     /* Секции */
     section {
       padding: 52px 0;
@@ -497,6 +669,15 @@
       background: var(--soft-blue);
       padding: 5px 12px;
       border-radius: 999px;
+    }
+
+    .schedule-loading {
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
     }
 
     .schedule-grid {
@@ -697,7 +878,7 @@
 
       .hero { padding: 34px 0 32px; }
       section { padding: 40px 0; }
-      .photo-card { max-width: 320px; margin: 0 auto; }
+      .photo-card, .ig-card { max-width: 360px; margin: 0 auto; }
       .about-box, .booking-box { padding: 24px 20px; gap: 26px; }
 
       /* Горизонтальная свайп-лента расписания */
@@ -753,11 +934,9 @@
 
       <div class="nav-right">
         <button class="icon-btn" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема">
-          <!-- Иконка луны (для перехода на тёмную) -->
           <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <!-- Иконка солнца (для перехода на светлую) -->
           <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -810,22 +989,49 @@
           </div>
         </div>
 
-        <div class="photo-card">
-          <div class="photo-placeholder">
-            <!-- Чтобы вставить фото, положите photo.jpg рядом с index.html и раскомментируйте строку ниже: -->
-            <!-- <img src="photo.jpg" alt="Зяблицева Гульнара — репетитор по английскому языку"> -->
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 12px; opacity: 0.65;">
-              <circle cx="12" cy="8" r="4"></circle>
-              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
-            </svg>
-            <strong>Место для фото Гульнары</strong>
-            <span style="font-size: 0.85rem; color: var(--muted); margin-top: 6px;">
-              Лучше всего подойдёт тёплый, светлый портрет с улыбкой
-            </span>
+        <div class="ig-card">
+          <div class="ig-header">
+            <img class="ig-avatar" src="photo2.WEBP" alt="Гульнара Зяблицева" />
+            <div class="ig-user">
+              <strong>Гульнара Зяблицева</strong>
+              <span>Югорск • Английский язык</span>
+            </div>
           </div>
-          <div class="photo-caption">
-            <strong>Зяблицева Гульнара</strong>
-            <span>Диплом УрГПУ</span>
+
+          <div class="ig-viewport">
+            <div class="ig-counter" id="igCounter">1 / 3</div>
+
+            <button type="button" class="ig-arrow prev hidden" id="igPrev" aria-label="Предыдущее фото">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+
+            <div class="ig-track" id="igTrack">
+              <div class="ig-slide">
+                <img src="photo1.WEBP" alt="Зяблицева Гульнара — фото 1" />
+              </div>
+              <div class="ig-slide">
+                <img src="photo2.WEBP" alt="Зяблицева Гульнара — фото 2" />
+              </div>
+              <div class="ig-slide">
+                <img src="photo3.WEBP" alt="Зяблицева Гульнара — фото 3" />
+              </div>
+            </div>
+
+            <button type="button" class="ig-arrow next" id="igNext" aria-label="Следующее фото">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          <div class="ig-footer">
+            <div class="ig-dots" id="igDots">
+              <button type="button" class="ig-dot active" data-index="0" aria-label="Фото 1"></button>
+              <button type="button" class="ig-dot" data-index="1" aria-label="Фото 2"></button>
+              <button type="button" class="ig-dot" data-index="2" aria-label="Фото 3"></button>
+            </div>
+            <div class="ig-caption">
+              <strong>Диплом УрГПУ</strong>
+              <span>Смахните фото →</span>
+            </div>
           </div>
         </div>
       </div>
@@ -930,7 +1136,9 @@
           <span class="swipe-hint">Листайте дни влево →</span>
         </div>
 
-        <div class="schedule-grid" id="scheduleGrid"></div>
+        <div class="schedule-grid" id="scheduleGrid">
+          <div class="schedule-loading">Загружаем актуальное расписание...</div>
+        </div>
 
         <p class="schedule-note">
           * Время указано местное (Югорск, МСК+2). Если нужного времени нет в списке — напишите, постараемся подобрать вариант.
@@ -1043,6 +1251,55 @@
       localStorage.setItem("theme", next);
     });
 
+    
+    // Карусель фото (свайп + стрелки + точки)
+    (function () {
+      const track = document.getElementById("igTrack");
+      const counter = document.getElementById("igCounter");
+      const prevBtn = document.getElementById("igPrev");
+      const nextBtn = document.getElementById("igNext");
+      const dots = Array.from(document.querySelectorAll(".ig-dot"));
+      const total = dots.length;
+
+      function updateUI() {
+        const width = track.clientWidth || 1;
+        const index = Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / width)));
+        counter.textContent = `${index + 1} / ${total}`;
+        dots.forEach((d, i) => d.classList.toggle("active", i === index));
+        prevBtn.classList.toggle("hidden", index === 0);
+        nextBtn.classList.toggle("hidden", index === total - 1);
+      }
+
+      function goTo(index) {
+        const clamped = Math.min(total - 1, Math.max(0, index));
+        track.scrollTo({ left: clamped * track.clientWidth, behavior: "smooth" });
+      }
+
+      let scrollTimer;
+      track.addEventListener("scroll", () => {
+        updateUI();
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(updateUI, 80);
+      }, { passive: true });
+
+      prevBtn.addEventListener("click", () => {
+        const current = Math.round(track.scrollLeft / (track.clientWidth || 1));
+        goTo(current - 1);
+      });
+
+      nextBtn.addEventListener("click", () => {
+        const current = Math.round(track.scrollLeft / (track.clientWidth || 1));
+        goTo(current + 1);
+      });
+
+      dots.forEach(dot => {
+        dot.addEventListener("click", () => goTo(Number(dot.dataset.index)));
+      });
+
+      window.addEventListener("resize", updateUI);
+      updateUI();
+    })();
+
     // Мобильное меню
     const menuToggle = document.getElementById("menuToggle");
     const mobileMenu = document.getElementById("mobileMenu");
@@ -1060,8 +1317,13 @@
     // Контакты
     const TELEGRAM_USERNAME = "pumpumyou";
 
-    // Расписание
-    const SCHEDULE = [
+    // Подключение Google Таблицы с расписанием
+    const GOOGLE_SHEET_CSV_URL =
+      "https://docs.google.com/spreadsheets/d/1nPIldmNnFQ71xL6gV0wZdKnGyoUHszV7dDYTXCOlzVk/gviz/tq?tqx=out:csv&sheet=" +
+      encodeURIComponent("Расписание");
+
+    // Резервное расписание (покажется, если таблица временно недоступна или закрыт доступ)
+    const FALLBACK_SCHEDULE = [
       {
         day: "Понедельник",
         slots: [
@@ -1120,36 +1382,122 @@
     const scheduleGrid = document.getElementById("scheduleGrid");
     const slotInput = document.getElementById("selectedSlot");
 
-    SCHEDULE.forEach(item => {
-      const col = document.createElement("div");
-      col.className = "day-col";
+    function renderSchedule(scheduleList) {
+      scheduleGrid.innerHTML = "";
+      scheduleList.forEach(item => {
+        const col = document.createElement("div");
+        col.className = "day-col";
 
-      const title = document.createElement("div");
-      title.className = "day-title";
-      title.textContent = item.day;
-      col.appendChild(title);
+        const title = document.createElement("div");
+        title.className = "day-title";
+        title.textContent = item.day;
+        col.appendChild(title);
 
-      item.slots.forEach(slot => {
-        const el = document.createElement(slot.free ? "button" : "div");
-        el.className = slot.free ? "slot slot-free" : "slot slot-busy";
+        item.slots.forEach(slot => {
+          const el = document.createElement(slot.free ? "button" : "div");
+          el.className = slot.free ? "slot slot-free" : "slot slot-busy";
 
-        if (slot.free) {
-          el.type = "button";
-          el.innerHTML = `${slot.time}<small>Свободно</small>`;
-          el.addEventListener("click", () => {
-            slotInput.value = `${item.day}, ${slot.time}`;
-            document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-            slotInput.focus();
-          });
+          if (slot.free) {
+            el.type = "button";
+            el.innerHTML = `${slot.time}<small>Свободно</small>`;
+            el.addEventListener("click", () => {
+              slotInput.value = `${item.day}, ${slot.time}`;
+              document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+              slotInput.focus();
+            });
+          } else {
+            el.textContent = `${slot.time} — занято`;
+          }
+
+          col.appendChild(el);
+        });
+
+        scheduleGrid.appendChild(col);
+      });
+    }
+
+    function parseCsvLine(line) {
+      const cells = [];
+      let current = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          cells.push(current.trim());
+          current = "";
         } else {
-          el.textContent = `${slot.time} — занято`;
+          current += ch;
         }
+      }
+      cells.push(current.trim());
+      return cells;
+    }
 
-        col.appendChild(el);
+    function parseScheduleCsv(csvText) {
+      const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
+      const dayMap = new Map();
+
+      lines.forEach((line, idx) => {
+        const cols = parseCsvLine(line);
+        if (cols.length < 3) return;
+
+        const day = cols[0];
+        const time = cols[1];
+        const status = cols[2].toLowerCase();
+
+        // Пропускаем строку заголовков
+        if (idx === 0 && (day.toLowerCase().includes("день") || time.toLowerCase().includes("время"))) {
+          return;
+        }
+        if (!day || !time) return;
+
+        const isFree = status.startsWith("свобод") || status === "free" || status === "да" || status === "true";
+
+        if (!dayMap.has(day)) {
+          dayMap.set(day, []);
+        }
+        dayMap.get(day).push({ time, free: isFree });
       });
 
-      scheduleGrid.appendChild(col);
-    });
+      const result = [];
+      dayMap.forEach((slots, day) => {
+        result.push({ day, slots });
+      });
+      return result;
+    }
+
+    async function loadScheduleFromGoogleSheet() {
+      try {
+        const url = `${GOOGLE_SHEET_CSV_URL}&_=${Date.now()}`;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Ошибка загрузки таблицы");
+
+        const text = await response.text();
+        // Если доступ закрыт, Google возвращает HTML-страницу входа вместо CSV
+        if (text.trim().startsWith("<!DOCTYPE") || text.trim().startsWith("<html")) {
+          throw new Error("Нет публичного доступа к таблице");
+        }
+
+        const parsed = parseScheduleCsv(text);
+        if (parsed.length > 0) {
+          renderSchedule(parsed);
+          return;
+        }
+        throw new Error("Пустая таблица");
+      } catch (err) {
+        console.warn("Используется резервное расписание:", err.message);
+        renderSchedule(FALLBACK_SCHEDULE);
+      }
+    }
+
+    loadScheduleFromGoogleSheet();
 
     // Отправка заявки в Telegram
     const form = document.getElementById("bookingForm");
@@ -1182,4 +1530,3 @@
 
 </body>
 </html>
-х
